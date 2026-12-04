@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자기개발자 블로그</title>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p><a id="article" href="https://rionhwang.tistory.com/">자기개발자 티스토리 블로그에서 열기</a></p>
+  <script>
+    const article = new URL("https://rionhwang.tistory.com/");
+    article.pathname = location.pathname;
+    article.search = location.search;
+    article.hash = location.hash;
+    document.getElementById("article").href = article.href;
+    location.replace(article.href);
+  </script>
+</body>
+</html>
