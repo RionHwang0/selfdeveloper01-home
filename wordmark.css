@@ -13,9 +13,14 @@
 }
 .wordmark-joint { position: relative; }
 .wordmark-fold {
-  /* Move the text left while keeping the visible edge beside its initial. */
+  /* Keep the fade attached to the initial as the full-size letters slide past. */
+  --edge: calc(100% * var(--wordmark-progress, 0));
+  --feather: min(0.3em, var(--edge));
+  --fold-mask: linear-gradient(to right, transparent var(--edge), black calc(var(--edge) + var(--feather)));
+  -webkit-mask-image: var(--fold-mask);
+  mask-image: var(--fold-mask);
   transform: translateX(calc(-100% * var(--wordmark-progress, 0)));
-  clip-path: inset(-0.25em 0 -0.25em calc(100% * var(--wordmark-progress, 0)));
+  clip-path: inset(-0.25em 0 -0.25em var(--edge));
 }
 
 /* The difference between the joint and ending widths is exactly the width of “olv”. */
