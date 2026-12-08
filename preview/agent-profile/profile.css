@@ -764,6 +764,41 @@ mark,
   background: linear-gradient(to right, currentColor 33%, transparent 33% 67%, currentColor 67%);
 }
 .rag-trace:not([hidden]) + .rag-map { border-radius: 0; }
+.step-tag {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.rag-lineage,
+.rag-applied {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(17px, 2vw, 24px);
+}
+.lineage-question {
+  font: 400 clamp(19px, 1.7vw, 24px)/1.45 var(--serif);
+  letter-spacing: -.04em;
+}
+.rag-lineage .research-reading {
+  margin-top: 22px;
+  padding: 13px 15px;
+  background: rgba(186, 141, 114, .09);
+  color: var(--ink);
+}
+.rag-lineage .research-reading b { color: var(--accent); }
+.rag-lineage li a + a { margin-inline-start: 4px; }
+.rag-applied p:not(.step-tag) {
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -.025em;
+}
+.rag-applied .applied-result {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.applied-result b { color: var(--accent); margin-right: 6px; }
 .rag-research {
   grid-column: 1/-1;
   border-top: 1px solid var(--rule);
