@@ -6,6 +6,7 @@
   font-display: swap;
 }
 :root {
+  --mast-height: 70px;
   color-scheme: light;
   --paper: #faf9f5;
   --ink: #24231f;
@@ -26,6 +27,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--mast-height) + 1px);
 }
 body {
   margin: 0;
@@ -89,6 +91,10 @@ summary:focus-visible {
   margin-inline: auto;
 }
 .mast {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
 .mast-inner,
@@ -100,7 +106,7 @@ summary:focus-visible {
   justify-content: space-between;
 }
 .mast-inner {
-  height: 70px;
+  height: var(--mast-height);
 }
 .brand {
   font-family: 'Helvetica Neue', Arial, sans-serif;
@@ -896,7 +902,7 @@ mark,
 }
 .journal-head {
   position: sticky;
-  top: 28px;
+  top: calc(var(--mast-height) + 20px);
 }
 .journal-deck,
 .entry > p:not(.entry-type) {
@@ -1127,8 +1133,8 @@ footer {
   }
 }
 @media (max-width: 670px) {
-  .mast-inner {
-    height: 56px;
+  :root {
+    --mast-height: 56px;
   }
   .brand {
     font-size: 20px;

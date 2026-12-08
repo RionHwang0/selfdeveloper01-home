@@ -1,0 +1,35 @@
+.wordmark-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.wordmark,
+.wordmark-joint {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+}
+.wordmark-joint { position: relative; }
+.wordmark-initial {
+  position: relative;
+  left: 0;
+  transform: translateX(0);
+}
+
+/* The joint spans “olvE”. Offset by its width, then add E's width to land beside S. */
+[data-compact-wordmark] .wordmark-initial {
+  left: -100%;
+  transform: translateX(100%);
+}
+[data-compact-wordmark] .wordmark-fold { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark-initial {
+    transition: left 300ms cubic-bezier(.4, 0, .2, 1),
+                transform 300ms cubic-bezier(.4, 0, .2, 1);
+  }
+  .wordmark-fold { transition: opacity 190ms ease-out 190ms; }
+  [data-compact-wordmark] .wordmark-initial { transition-delay: 90ms; }
+  [data-compact-wordmark] .wordmark-fold { transition: opacity 135ms ease-in; }
+}
