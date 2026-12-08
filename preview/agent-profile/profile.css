@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Profile Myeongjo';
-  src: url('reading.woff2?v=aione1') format('woff2');
+  src: url('reading.woff2?v=rag2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -175,7 +175,6 @@ h1 {
 }
 .section-label,
 .demo-caption,
-.metadata dt,
 .speaker,
 .source-label,
 .footer-inner h2 {
@@ -194,42 +193,12 @@ h2 {
 .section-label {
   margin-bottom: 10px;
 }
-.project-intro h2 {
-  font:
-    500 clamp(37px, 3.45vw, 49px) / 1.05 'Helvetica Neue',
-    Arial,
-    sans-serif;
-  letter-spacing: -0.064em;
-}
 .project-desc {
   margin-top: 13px;
   font-size: 16px;
   line-height: 1.67;
   letter-spacing: -0.03em;
   max-width: 19em;
-}
-.metadata {
-  margin-top: 24px;
-  border-top: 1px solid var(--rule);
-  max-width: 240px;
-}
-.metadata div {
-  display: grid;
-  grid-template-columns: 62px 1fr;
-  gap: 8px;
-  align-items: baseline;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.metadata dt,
-.metadata dd {
-  font-size: 13px;
-  font-weight: 450;
-  line-height: 1.55;
-  letter-spacing: -0.023em;
-}
-.metadata dd {
-  color: #3e3e38;
 }
 .demo {
   align-self: start;
@@ -756,50 +725,15 @@ footer {
     gap: 18px;
     padding-block: 27px;
   }
-  .project-intro {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0 11px;
-    align-items: baseline;
-  }
   .project-intro .section-label {
-    grid-column: 1/-1;
     margin-bottom: 5px;
     font-size: 12px;
   }
-  .project-intro h2 {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: 33px;
-  }
   .project-desc {
-    grid-column: 1/-1;
-    grid-row: 3;
     max-width: 38em;
     font-size: 15px;
     line-height: 1.55;
     margin-top: 7px;
-  }
-  .metadata {
-    grid-column: 2;
-    grid-row: 2;
-    border: 0;
-    margin: 0;
-    max-width: none;
-  }
-  .metadata div {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    padding: 0;
-    border: 0;
-  }
-  .metadata div + div {
-    display: none;
-  }
-  .metadata dt,
-  .metadata dd {
-    font-size: 11px;
   }
   .reply {
     margin-top: 13px;
@@ -841,13 +775,6 @@ footer {
   }
   .name-line span {
     margin-top: 3px;
-  }
-  .project-intro h2 {
-    font-size: 30px;
-  }
-  .metadata div {
-    display: grid;
-    gap: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
