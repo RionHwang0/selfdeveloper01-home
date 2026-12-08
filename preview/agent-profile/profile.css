@@ -206,6 +206,37 @@ h2 {
   letter-spacing: -0.03em;
   max-width: 19em;
 }
+.project-results {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  max-width: 19em;
+  border-top: 1px solid var(--rule);
+}
+.project-results li {
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+.project-results strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.project-results span {
+  color: var(--soft);
+}
+@media (max-width: 670px) {
+  .project-results {
+    max-width: none;
+    margin-top: 14px;
+  }
+}
 .demo {
   align-self: start;
   min-width: 0;
