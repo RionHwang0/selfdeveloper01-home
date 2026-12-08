@@ -11,14 +11,11 @@
   white-space: nowrap;
   line-height: 1;
 }
-.wordmark {
-  --open-fraction: calc(1 - var(--wordmark-progress, 0));
-}
 .wordmark-joint { position: relative; }
 .wordmark-fold {
-  transform-origin: left;
-  transform: scaleX(var(--open-fraction));
-  opacity: var(--open-fraction);
+  /* Move the text left while keeping the visible edge beside its initial. */
+  transform: translateX(calc(-100% * var(--wordmark-progress, 0)));
+  clip-path: inset(-0.25em 0 -0.25em calc(100% * var(--wordmark-progress, 0)));
 }
 
 /* The difference between the joint and ending widths is exactly the width of “olv”. */
