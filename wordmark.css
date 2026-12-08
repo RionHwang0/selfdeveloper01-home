@@ -4,32 +4,26 @@
   min-height: 44px;
 }
 .wordmark,
-.wordmark-joint {
+.wordmark-joint,
+.wordmark-ending {
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
   line-height: 1;
 }
+.wordmark {
+  --open-fraction: calc(1 - var(--wordmark-progress, 0));
+}
 .wordmark-joint { position: relative; }
-.wordmark-initial {
+.wordmark-fold {
+  transform-origin: left;
+  transform: scaleX(var(--open-fraction));
+  opacity: var(--open-fraction);
+}
+
+/* The difference between the joint and ending widths is exactly the width of “olv”. */
+.wordmark-ending {
   position: relative;
-  left: 0;
-  transform: translateX(0);
-}
-
-/* The joint spans “olvE”. Offset by its width, then add E's width to land beside S. */
-[data-compact-wordmark] .wordmark-initial {
-  left: -100%;
-  transform: translateX(100%);
-}
-[data-compact-wordmark] .wordmark-fold { opacity: 0; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .wordmark-initial {
-    transition: left 300ms cubic-bezier(.4, 0, .2, 1),
-                transform 300ms cubic-bezier(.4, 0, .2, 1);
-  }
-  .wordmark-fold { transition: opacity 190ms ease-out 190ms; }
-  [data-compact-wordmark] .wordmark-initial { transition-delay: 90ms; }
-  [data-compact-wordmark] .wordmark-fold { transition: opacity 135ms ease-in; }
+  left: calc(-100% * var(--wordmark-progress, 0));
+  transform: translateX(calc(100% * var(--wordmark-progress, 0)));
 }

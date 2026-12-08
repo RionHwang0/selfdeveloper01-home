@@ -63,26 +63,7 @@ function activateTabs(tablist, initialTab, linkPanels = false) {
 activateTabs(document.querySelector('.switch'), 0);
 const showStage = activateTabs(document.querySelector('.rag-map'), 1, true);
 
-const playback = document.getElementById('portrait-playback');
-const portrait = document.querySelector('.portrait');
-const stillSource = portrait.parentElement.querySelector('source');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const animatedUrl = portrait.getAttribute('src');
-const stillUrl = stillSource.getAttribute('srcset');
-
-function setPortraitPlaying(playing) {
-  portrait.src = playing ? animatedUrl : stillUrl;
-  const action = playing ? '손 인사 멈추기' : '손 인사 재생';
-  playback.dataset.playing = String(playing);
-  playback.setAttribute('aria-label', action);
-  playback.title = action;
-}
-
-setPortraitPlaying(!motionPreference.matches);
-stillSource.remove();
-playback.hidden = false;
-playback.addEventListener('click', () => setPortraitPlaying(playback.dataset.playing !== 'true'));
-motionPreference.addEventListener('change', () => setPortraitPlaying(!motionPreference.matches));
 
 function startQuestionDemo(showStage, motionPreference) {
   const explorer = document.querySelector('.rag-explorer');
