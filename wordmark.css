@@ -29,3 +29,27 @@
   left: calc(-100% * var(--wordmark-progress, 0));
   transform: translateX(calc(100% * var(--wordmark-progress, 0)));
 }
+
+/* After the fold, "SE" lifts away and "FDE" rises into its place. */
+.wordmark-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.wordmark-stage .wordmark {
+  opacity: calc(1 - var(--wordmark-swap, 0));
+  transform: translateY(calc(-0.45em * var(--wordmark-swap, 0)));
+  filter: blur(calc(2px * var(--wordmark-swap, 0)));
+}
+.wordmark-alt {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: var(--wordmark-swap, 0);
+  transform: translateY(calc(-50% + 0.45em * (1 - var(--wordmark-swap, 0))));
+  filter: blur(calc(2px * (1 - var(--wordmark-swap, 0))));
+  pointer-events: none;
+}
